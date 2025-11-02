@@ -1,6 +1,8 @@
 package lotto.domain.ticket;
 
 import lotto.util.ExceptionMessage;
+
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -9,7 +11,9 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = List.copyOf(numbers);
+        List<Integer> sorted = new ArrayList<>(numbers);
+        Collections.sort(sorted);
+        this.numbers = List.copyOf(sorted);
     }
 
     private void validate(List<Integer> numbers) {

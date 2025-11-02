@@ -3,6 +3,7 @@ package lotto.domain.ticket;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
@@ -38,5 +39,12 @@ class LottoTest {
     void lottoValid() {
         assertThatNoException()
                 .isThrownBy(() -> new Lotto(List.of(1, 2, 3, 4, 5, 6)));
+    }
+
+    @Test
+    void 생성시_오름차순정렬을_보장한다() {
+        Lotto lotto = new Lotto(Arrays.asList(43, 8, 21, 23, 42, 41));
+        assertThat(lotto.getNumbers()).containsExactly(8, 21, 23, 41, 42, 43);
+        assertThat(lotto.toString()).isEqualTo("[8, 21, 23, 41, 42, 43]");
     }
 }
