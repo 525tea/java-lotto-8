@@ -4,13 +4,20 @@ import lotto.domain.service.LottoResult;
 import lotto.domain.draw.Rank;
 import lotto.domain.ticket.Lottos;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
+import java.util.List;
 
 public class OutputView {
 
     public void printPurchasedLottos(Lottos lottos) {
         System.out.println(lottos.size() + "개를 구매했습니다.");
-        lottos.tickets().forEach(lotto -> System.out.println(lotto));
+        lottos.tickets().forEach(lotto -> {
+            List<Integer> sorted = new ArrayList<>(lotto.getNumbers());
+            Collections.sort(sorted);
+            System.out.println(sorted);
+        });
     }
 
     public void printResult(LottoResult result, int purchaseAmount) {
