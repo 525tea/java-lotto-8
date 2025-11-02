@@ -91,15 +91,15 @@
 - [x] 등수별 결과를 통계용 문자열 형태로 변환
 
 #### (6) LottoMachine
-- [ ] 입력 금액을 받아 구매 수량을 계산
-- [ ] NumberGenerator 전략을 사용해 로또 발행
-- [ ] Lottos 반환
+- [x] 입력 금액을 받아 구매 수량을 계산
+- [x] NumberGenerator 전략을 사용해 로또 발행
+- [x] Lottos 반환
 
 #### (7) NumberGenerator
-- [ ] 1~45 범위에서 중복되지 않은 6개의 숫자를 반환하는 메서드 제공
+- [x] 1~45 범위에서 중복되지 않은 6개의 숫자를 반환하는 메서드 제공
 - 구현체:
-  - [ ] RandomNumberGenerator: `Randoms.pickUniqueNumbersInRange(1, 45, 6)` 사용
-  - [ ] FixedNumberGenerator: 테스트용 고정값 반환
+  - [x] RandomNumberGenerator: `Randoms.pickUniqueNumbersInRange(1, 45, 6)` 사용
+  - [x] FixedNumberGenerator: 테스트용 고정값 반환
 
 ---
 
@@ -107,14 +107,14 @@
 
 ### LottoController
 - 전체 게임의 흐름을 제어
-    - [ ] 구입 금액 입력 → 검증
-    - [ ] LottoMachine으로 로또 발행
-    - [ ] 발행 결과를 OutputView로 출력
-    - [ ] 당첨 번호 및 보너스 번호 입력 → 검증
-    - [ ] WinningLotto 생성
-    - [ ] Lottos와 WinningLotto 비교하여 LottoResult 생성
-    - [ ] 결과 출력 (등수별 통계 + 수익률)
-- [ ] 예외 발생 시 `[ERROR]` 메시지 출력 후 재입력
+    - [x] 구입 금액 입력 → 검증
+    - [x] LottoMachine으로 로또 발행
+    - [x] 발행 결과를 OutputView로 출력
+    - [x] 당첨 번호 및 보너스 번호 입력 → 검증
+    - [x] WinningLotto 생성
+    - [x] Lottos와 WinningLotto 비교하여 LottoResult 생성
+    - [x] 결과 출력 (등수별 통계 + 수익률)
+- [x] 예외 발생 시 `[ERROR]` 메시지 출력 후 재입력
 
 ---
 # 프로젝트 구조
@@ -144,8 +144,6 @@ lotto
 │     ├─ RandomNumberGenerator.java // 랜덤 구현체
 │     └─ FixedNumberGenerator.java  // 테스트용 고정 숫자 생성기
 ├─ util
-│  ├─ Parser.java               // 문자열 파싱
-│  ├─ Formatter.java            // 수익률/금액 포맷
 │  └─ ExceptionMessages.java    // 에러 메시지 상수
 └─ validation
    └─ Validator.java            // 입력값 검증
