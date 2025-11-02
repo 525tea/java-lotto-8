@@ -1,5 +1,6 @@
 package lotto.domain.draw;
 
+import lotto.util.ExceptionMessage;
 import java.util.List;
 
 public class WinningLotto {
@@ -15,10 +16,10 @@ public class WinningLotto {
 
     private void validate(List<Integer> numbers, int bonus) {
         if (numbers == null || numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException(ExceptionMessage.INVALID_WINNING_NUMBERS_SIZE.get());
         }
         if (numbers.contains(bonus)) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+            throw new IllegalArgumentException(ExceptionMessage.BONUS_DUPLICATE.get());
         }
     }
 
@@ -27,7 +28,6 @@ public class WinningLotto {
                 .filter(winningNumbers::contains)
                 .count();
         boolean bonusMatched = lottoNumbers.contains(bonusNumber);
-
         return Rank.of(matchCount, bonusMatched);
     }
 }

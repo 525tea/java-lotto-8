@@ -1,5 +1,6 @@
 package lotto.domain.service;
 
+import lotto.util.ExceptionMessage;
 import lotto.domain.generator.NumberGenerator;
 import lotto.domain.ticket.Lotto;
 import lotto.domain.ticket.Lottos;
@@ -10,7 +11,6 @@ import java.util.List;
 public class LottoMachine {
 
     private static final int LOTTO_PRICE = 1000;
-
     private final NumberGenerator generator;
 
     public LottoMachine(NumberGenerator generator) {
@@ -30,7 +30,7 @@ public class LottoMachine {
 
     private void validateAmount(int amount) {
         if (amount < LOTTO_PRICE || amount % LOTTO_PRICE != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+            throw new IllegalArgumentException(ExceptionMessage.NOT_DIVISIBLE_BY_THOUSAND.get());
         }
     }
 }
