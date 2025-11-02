@@ -27,24 +27,25 @@ public class LottoController {
     }
 
     public void run() {
-        try {
-            int purchaseAmount = readPurchaseAmount();
+        while (true) {
+            try {
+                int purchaseAmount = readPurchaseAmount();
+                LottoMachine machine = new LottoMachine(new RandomNumberGenerator());
+                Lottos lottos = machine.purchase(purchaseAmount);
+                outputView.printPurchasedLottos(lottos);
 
-            LottoMachine machine = new LottoMachine(new RandomNumberGenerator());
-            Lottos lottos = machine.purchase(purchaseAmount);
-            outputView.printPurchasedLottos(lottos);
+                WinningLotto winningLotto = readWinningLotto();
 
-            WinningLotto winningLotto = readWinningLotto();
+                List<Rank> ranks = lottos.tickets().stream()
+                        .map(lotto -> winningLotto.match(lotto.getNumbers()))
+                        .collect(Collectors.toList());
 
-            List<Rank> ranks = lottos.tickets().stream()
-                    .map(lotto -> winningLotto.match(lotto.getNumbers()))
-                    .collect(Collectors.toList());
-
-            LottoResult result = new LottoResult(ranks);
-            outputView.printResult(result, purchaseAmount);
-        } catch (IllegalArgumentException e) {
-            outputView.printError(e.getMessage());
-            run(); // 예외 발생 시 재입력 유도
+                LottoResult result = new LottoResult(ranks);
+                outputView.printResult(result, purchaseAmount);
+                break; // 정상 종료
+            } catch (IllegalArgumentException e) {
+                outputView.printError(e.getMessage());
+            }
         }
     }
 
